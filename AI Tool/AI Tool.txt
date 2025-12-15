@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NeuroPulse — AI Automation Suite</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#05060a;
+    --panel:#0d1016;
+    --neon: #00d4ff;
+    --accent: #7c5cff;
+    --muted: #9aa3b2;
+    --glass: rgba(255,255,255,0.03);
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Poppins",system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 20%, rgba(7,10,18,0.8), transparent 6%),
+                radial-gradient(900px 500px at 90% 80%, rgba(7,14,26,0.7), transparent 6%),
+                var(--bg);
+    color:#e7eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.4;
+  }
+
+  /* ====== NAV ====== */
+  .nav{
+    position:fixed;
+    top:16px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:999;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(6px);
+    border-radius:40px;
+    padding:8px 14px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    box-shadow:0 6px 30px rgba(0,0,0,0.6);
+  }
+  .nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 12px;
+    border-radius:28px;
+    font-size:0.95rem;
+    transition:all .22s ease;
+  }
+  .nav a:hover, .nav a.active{
+    color:var(--neon);
+    box-shadow: 0 0 18px rgba(0,212,255,0.14), inset 0 0 8px rgba(0,212,255,0.04);
+    background: linear-gradient(90deg, rgba(0,212,255,0.02), rgba(124,92,255,0.02));
+  }
+
+  /* ====== HERO ====== */
+  header.hero{
+    min-height:90vh;
+    display:grid;
+    place-items:center;
+    padding:6rem 6%;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    max-width:1200px;
+    width:100%;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:36px;
+    align-items:center;
+  }
+  .logo{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .logo .mark{
+    width:56px;height:56px;border-radius:12px;
+    display:grid;place-items:center;
+    font-family: 'Orbitron';
+    font-weight:700;
+    font-size:20px;
+    color:#001419;
+    background:linear-gradient(135deg,var(--neon),var(--accent));
+    box-shadow: 0 6px 28px rgba(0,212,255,0.14), 0 2px 6px rgba(124,92,255,0.08);
+  }
+  .hero h1{
+    margin:0;
+    font-family:'Orbitron';
+    font-size:clamp(28px,4.5vw,56px);
+    color:var(--neon);
+    text-shadow:0 0 28px rgba(0,212,255,0.12);
+    letter-spacing: -0.02em;
+  }
+  .hero p.lead{
+    margin:14px 0 20px 0;
+    color:var(--muted);
+    max-width:60ch;
+    font-size:1.05rem;
+  }
+
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{
+    border:0;padding:12px 18px;border-radius:999px;font-weight:700;
+    cursor:pointer;font-size:0.95rem;
+    transition:all .18s ease;
+    outline: none;
+  }
+  .btn-primary{
+    background: linear-gradient(90deg,var(--neon),var(--accent));
+    color:#04121a;
+    box-shadow: 0 12px 36px rgba(0,212,255,0.12), 0 6px 18px rgba(124,92,255,0.06);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--muted);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .btn:focus{box-shadow:0 0 0 4px rgba(0,212,255,0.06)}
+
+  /* demo panel */
+  .panel{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:var(--radius);
+    padding:20px;
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 8px 40px rgba(4,8,12,0.6);
+  }
+  .panel h4{margin:0 0 8px 0;font-family:'Orbitron';color:var(--neon);font-size:1.1rem;}
+  .panel p{margin:0 0 12px 0;color:var(--muted);font-size:0.92rem}
+
+  .stats{
+    display:flex;gap:12px;margin-top:8px;
+    justify-content:space-between;
+  }
+  .stat{
+    min-width:0;
+    padding:10px 12px;border-radius:10px;background:var(--glass);
+    border:1px solid rgba(255,255,255,0.02);
+    text-align:center;
+  }
+  .stat h5{margin:0;color:var(--neon);font-family:'Orbitron'}
+  .stat p{margin:4px 0 0 0;color:var(--muted);font-size:.82rem}
+
+  /* floating decorative lines */
+  .glow-orb{
+    position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(0,212,255,0.12), transparent 20%),
+                radial-gradient(circle at 70% 70%, rgba(124,92,255,0.10), transparent 18%),
+                rgba(255,255,255,0.01);
+    filter: blur(40px);pointer-events:none;mix-blend-mode:screen;
+  }
+
+  /* ====== SECTIONS ====== */
+  section{
+    padding:72px 6%;
+    max-width:1200px;margin:0 auto;
+  }
+  .section-title{
+    text-align:center;margin-bottom:40px;
+    font-family:'Orbitron';color:var(--neon);text-shadow:0 0 10px rgba(0,212,255,0.06)
+  }
+
+  /* features */
+  .features-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .feature{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+    border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+    transition:transform .28s ease, box-shadow .28s ease;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .feature:hover{transform:translateY(-10px);box-shadow:0 14px 40px rgba(0,0,0,0.6)}
+  .feature .icon{
+    min-width:64px;height:64px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg, rgba(0,212,255,0.12), rgba(124,92,255,0.08));
+    border:1px solid rgba(255,255,255,0.02);
+    font-family:'Orbitron';
+    color:var(--neon);
+  }
+  .feature h3{margin:0 0 6px 0;font-size:1.05rem;color:#e6faff}
+  .feature p{margin:0;color:var(--muted);font-size:.92rem}
+
+  /* images in features (lazy) */
+  .feature img{
+    width:96px;height:64px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,0.4);
+  }
+
+  /* Pricing */
+  .pricing-grid{display:flex;gap:18px;align-items:stretch;flex-wrap:wrap;justify-content:center}
+  .card-pr{
+    width:320px;background:linear-gradient(180deg,#071016, #0b0f14);
+    border-radius:14px;padding:22px;border:1px solid rgba(0,212,255,0.06);
+    box-shadow:0 10px 30px rgba(2,8,14,0.6);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card-pr.highlight{border:2px solid var(--neon);transform:translateY(-6px)}
+  .price-big{font-family:'Orbitron';font-size:2.1rem;color:var(--neon)}
+  .price-desc{color:var(--muted);font-size:.95rem}
+  .features-list{list-style:none;padding:0;margin:8px 0 0 0;color:var(--muted)}
+  .features-list li{margin:8px 0;display:flex;gap:10px;align-items:center}
+  .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(90deg,var(--neon),var(--accent));box-shadow:0 6px 18px rgba(0,212,255,0.08)}
+
+  /* toggle */
+  .toggle-wrap{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:16px}
+  .toggle{
+    width:56px;height:30px;background:rgba(255,255,255,0.03);border-radius:999px;position:relative;cursor:pointer;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .toggle .handle{width:24px;height:24px;background:var(--neon);border-radius:50%;position:absolute;top:3px;left:3px;transition:left .18s}
+  .toggle.on .handle{left:29px;background:var(--accent)}
+
+  /* testimonials carousel */
+  .carousel{
+    position:relative;display:flex;gap:14px;align-items:center;justify-content:center;
+  }
+  .testimonial{
+    width:360px;border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));
+    border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 30px rgba(0,0,0,0.6);min-height:140px;
+  }
+  .carousel-controls{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  .dot-btn{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.02)}
+  .dot-btn.active{background:linear-gradient(90deg,var(--neon),var(--accent))}
+
+  /* footer */
+  footer{
+    padding:28px 6%;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);
+  }
+
+  /* modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,12,0.6);display:none;align-items:center;justify-content:center;z-index:1200}
+  .modal{background:linear-gradient(180deg,#07101a,#071018);padding:22px;border-radius:14px;max-width:520px;width:92%;border:1px solid rgba(255,255,255,0.03)}
+  .modal h3{margin:0 0 8px 0;font-family:'Orbitron';color:var(--neon)}
+  .modal label{display:block;margin:10px 0 6px 0;color:var(--muted);font-size:.9rem}
+  .modal input, .modal textarea{
+    width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;
+  }
+  .modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+
+  /* small screens */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; text-align:center}
+    .panel{margin:0 auto;max-width:520px}
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .nav{left:12px;transform:none}
+  }
+  @media (max-width:600px){
+    .features-grid{grid-template-columns:1fr}
+    .card-pr{width:100%}
+    .logo .mark{width:48px;height:48px}
+  }
+
+  /* subtle entrance animations */
+  .reveal{opacity:0;transform:translateY(10px);transition:all .6s cubic-bezier(.2,.9,.4,1)}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Main">
+  <a href="#home" class="nav-link active">Home</a>
+  <a href="#features" class="nav-link">Features</a>
+  <a href="#pricing" class="nav-link">Pricing</a>
+  <a href="#testimonials" class="nav-link">Testimonials</a>
+  <button class="btn btn-ghost" id="openDemo">Try Free Demo</button>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero" aria-label="NeuroPulse hero section">
+  <div class="glow-orb" aria-hidden="true"></div>
+
+  <div class="hero-grid">
+    <div>
+      <div class="logo">
+        <div class="mark" aria-hidden="true">NP</div>
+        <div>
+          <div style="font-size:.85rem;color:var(--muted);font-weight:600">NeuroPulse</div>
+          <div style="font-size:.78rem;color:var(--muted)">Adaptive AI Automation</div>
+        </div>
+      </div>
+
+      <h1 class="reveal">NeuroPulse — Automate. Analyze. Create.</h1>
+      <p class="lead reveal">NeuroPulse blends real-time data with generative AI to automate workflows, extract insights, and create content — all with human-level context. Built for teams that move fast.</p>
+
+      <div class="cta-row reveal" style="margin-top:14px">
+        <button class="btn btn-primary" id="ctaDemo">Try Free Demo</button>
+        <button class="btn btn-ghost" id="scrollFeatures">Explore Features</button>
+      </div>
+
+      <div class="panel reveal" style="margin-top:22px">
+        <h4>Live demo</h4>
+        <p>Start a free sandbox—no credit card. Includes 10 live API calls and sample automations.</p>
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><h5>10</h5><p>Free calls</p></div>
+          <div class="stat" role="listitem"><h5>99.99%</h5><p>Uptime</p></div>
+          <div class="stat" role="listitem"><h5>Global</h5><p>Regions</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right panel with images -->
+    <aside class="panel" aria-hidden="false">
+      <h4>Live Workspace</h4>
+      <p>See NeuroPulse in action — workspace screenshot below (click to enlarge).</p>
+      <a href="https://images.unsplash.com/photo-1581094672873-3a1b8f8a5b9f?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener">
+        <img loading="lazy" style="width:100%;border-radius:10px;margin-top:10px;border:1px solid rgba(255,255,255,0.03)" src="https://images.unsplash.com/photo-1581094672873-3a1b8f8a5b9f?auto=format&fit=crop&w=900&q=80" alt="NeuroPulse workspace demo">
+      </a>
+    </aside>
+  </div>
+</header>
+
+<!-- FEATURES -->
+<section id="features">
+  <h2 class="section-title">Why NeuroPulse</h2>
+  <div class="features-grid">
+    <div class="feature reveal">
+      <div class="icon">⟲</div>
+      <div>
+        <h3>Smart Automation</h3>
+        <p>Build conditional automations that learn your preferences. Connect tools, webhooks, and internal systems in minutes.</p>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="icon">🧠</div>
+      <div>
+        <h3>Neural Insight</h3>
+        <p>Contextual analytics from streaming data — automatic summaries, anomaly detection, and natural language explanations.</p>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="icon">🎨</div>
+      <div>
+        <h3>Creative Engine</h3>
+        <p>Generate drafts, code snippets, visuals and marketing content tuned to your brand voice with a single prompt.</p>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="icon">🔒</div>
+      <div>
+        <h3>Enterprise Security</h3>
+        <p>SOC2-ready infrastructure, role-based access, encryption-at-rest and audit logs for compliance needs.</p>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="icon">⚡</div>
+      <div>
+        <h3>Realtime Scaling</h3>
+        <p>Autoscale pipelines and inference clusters for predictable latency under load.</p>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="icon">🔗</div>
+      <div>
+        <h3>Integrations</h3>
+        <p>Connect Slack, Google Workspace, CRMs, and custom APIs using modular connectors — no code required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" aria-labelledby="pricing-heading">
+  <h2 id="pricing-heading" class="section-title">Pick a plan</h2>
+
+  <div style="text-align:center" class="reveal">
+    <div class="toggle-wrap">
+      <div style="color:var(--muted);font-weight:600">Monthly</div>
+      <div id="billingToggle" class="toggle" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle yearly billing">
+        <div class="handle"></div>
+      </div>
+      <div style="color:var(--muted);font-weight:600">Yearly (save 20%)</div>
+    </div>
+  </div>
+
+  <div class="pricing-grid reveal">
+    <div class="card-pr" data-monthly="0" data-yearly="0">
+      <h3 style="margin:0;color:var(--neon)">Starter</h3>
+      <div class="price-big" data-price>Free</div>
+      <div class="price-desc">Perfect for individuals testing the platform</div>
+      <ul class="features-list">
+        <li><span class="dot"></span>10 free API calls / month</li>
+        <li><span class="dot"></span>Community support</li>
+        <li><span class="dot"></span>Basic automations</li>
+      </ul>
+      <div style="margin-top:auto">
+        <button class="btn btn-primary" onclick="openDemo()">Try Free</button>
+      </div>
+    </div>
+
+    <div class="card-pr highlight" data-monthly="19" data-yearly="182">
+      <h3 style="margin:0;color:#04121a">Pro</h3>
+      <div class="price-big" data-price>$19<span style="font-size:.55rem;color:var(--muted)">/mo</span></div>
+      <div class="price-desc">For growing teams</div>
+      <ul class="features-list">
+        <li><span class="dot"></span>Unlimited workflows</li>
+        <li><span class="dot"></span>Priority support</li>
+        <li><span class="dot"></span>Advanced models</li>
+      </ul>
+      <div style="margin-top:auto">
+        <button class="btn btn-primary" onclick="openDemo()">Try Free Demo</button>
+      </div>
+    </div>
+
+    <div class="card-pr" data-monthly="49" data-yearly="470">
+      <h3 style="margin:0;color:var(--neon)">Enterprise</h3>
+      <div class="price-big" data-price>$49<span style="font-size:.55rem;color:var(--muted)">/mo</span></div>
+      <div class="price-desc">Custom SLAs and scale</div>
+      <ul class="features-list">
+        <li><span class="dot"></span>Dedicated instances</li>
+        <li><span class="dot"></span>Custom integrations</li>
+        <li><span class="dot"></span>24/7 expert support</li>
+      </ul>
+      <div style="margin-top:auto">
+        <button class="btn btn-primary" onclick="contactSales()">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <h2 class="section-title">Trusted by teams worldwide</h2>
+
+  <div class="carousel reveal" aria-live="polite" aria-atomic="true">
+    <div class="testimonial" id="testi-0">
+      <p>“NeuroPulse is like having a teammate that never sleeps. It automated our reporting and saved 12 hours/week.”</p>
+      <strong style="display:block;margin-top:12px;color:var(--neon)">— Aria Gomez, Tech Lead</strong>
+    </div>
+
+    <div class="testimonial" id="testi-1" style="display:none">
+      <p>“We shipped features faster thanks to NeuroPulse automations. The insights are freakishly accurate.”</p>
+      <strong style="display:block;margin-top:12px;color:var(--neon)">— Marcus Lee, Data Analyst</strong>
+    </div>
+
+    <div class="testimonial" id="testi-2" style="display:none">
+      <p>“Integrations were seamless and the team loved the creative generator for marketing copy.”</p>
+      <strong style="display:block;margin-top:12px;color:var(--neon)">— Priya Nair, Product Manager</strong>
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button class="dot-btn active" data-dot="0" aria-label="Show testimonial 1"></button>
+    <button class="dot-btn" data-dot="1" aria-label="Show testimonial 2"></button>
+    <button class="dot-btn" data-dot="2" aria-label="Show testimonial 3"></button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© <span id="year"></span> NeuroPulse AI — Built for modern teams • <a href="mailto:support@neuropulse.ai" style="color:var(--neon);text-decoration:none">support@neuropulse.ai</a></p>
+</footer>
+
+<!-- DEMO MODAL -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal" role="document">
+    <h3>Start Free Demo</h3>
+    <p style="color:var(--muted)">Enter your details to create a sandbox account (10 free calls).</p>
+    <label for="name">Full name</label>
+    <input id="name" type="text" placeholder="Your name" required>
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="you@company.com" required>
+    <label for="usage">What will you use NeuroPulse for? (brief)</label>
+    <textarea id="usage" rows="3" placeholder="e.g., automate reports, content generation"></textarea>
+
+    <div class="actions" style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button class="btn btn-ghost" id="closeModal">Cancel</button>
+      <button class="btn btn-primary" id="submitDemo">Create Sandbox</button>
+    </div>
+    <p id="formMsg" style="margin-top:10px;color:var(--muted);font-size:.9rem"></p>
+  </div>
+</div>
+
+<script>
+/* ===== Utilities & initial states ===== */
+const revealEls = Array.from(document.querySelectorAll('.reveal'));
+const navLinks = document.querySelectorAll('.nav-link');
+const yearSpan = document.getElementById('year');
+yearSpan.textContent = new Date().getFullYear();
+
+/* Simple reveal on load */
+window.addEventListener('load', ()=> {
+  setTimeout(()=> revealEls.forEach((el,i)=> setTimeout(()=> el.classList.add('show'), i*90)), 220);
+});
+
+/* Smooth scroll for nav */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'center'});
+    // update active states
+    navLinks.forEach(n=> n.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+/* CTA buttons */
+document.getElementById('ctaDemo').addEventListener('click', openDemo);
+document.getElementById('openDemo').addEventListener('click', openDemo);
+document.getElementById('scrollFeatures').addEventListener('click', ()=> {
+  document.getElementById('features').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ===== Pricing toggle (monthly/yearly) ===== */
+const billingToggle = document.getElementById('billingToggle');
+const toggleHandle = billingToggle.querySelector('.handle');
+let yearly = false;
+function updatePrices(){
+  document.querySelectorAll('.card-pr').forEach(card=>{
+    const m = Number(card.dataset.monthly);
+    const y = Number(card.dataset.yearly);
+    const priceEl = card.querySelector('[data-price]');
+    if(m === 0 && y === 0){
+      priceEl.innerHTML = 'Free';
+    } else if(yearly){
+      priceEl.innerHTML = '$' + y + '<span style="font-size:.55rem;color:var(--muted)">/yr</span>';
+    } else {
+      priceEl.innerHTML = '$' + m + '<span style="font-size:.55rem;color:var(--muted)">/mo</span>';
+    }
+  });
+}
+billingToggle.addEventListener('click', ()=>{
+  yearly = !yearly;
+  billingToggle.classList.toggle('on', yearly);
+  billingToggle.setAttribute('aria-checked', yearly);
+  updatePrices();
+});
+billingToggle.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); billingToggle.click(); }
+});
+updatePrices();
+
+/* ===== Modal logic & form validation ===== */
+const modal = document.getElementById('modal');
+const closeModalBtn = document.getElementById('closeModal');
+const submitBtn = document.getElementById('submitDemo');
+
+function openDemo(){
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden','false');
+  document.getElementById('name').focus();
+}
+function closeModal(){
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+}
+closeModalBtn.addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=> { if(e.target === modal) closeModal(); });
+
+submitBtn.addEventListener('click', ()=>{
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const usage = document.getElementById('usage').value.trim();
+  const msg = document.getElementById('formMsg');
+  msg.style.color = 'var(--muted)';
+  if(!name || !email){
+    msg.textContent = 'Please include your name and a valid email.';
+    msg.style.color = '#ff8a8a';
+    return;
+  }
+  // simple email check
+  const re = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/;
+  if(!re.test(email)){
+    msg.textContent = 'Please enter a valid email address.';
+    msg.style.color = '#ff8a8a';
+    return;
+  }
+
+  // simulate success — in real usage send to your backend
+  msg.textContent = 'Creating sandbox...';
+  submitBtn.disabled = true;
+  setTimeout(()=> {
+    msg.style.color = '#9fffc4';
+    msg.textContent = 'Sandbox created! Check your email for access details (demo).';
+    submitBtn.disabled = false;
+    setTimeout(()=> closeModal(), 1300);
+  }, 900);
+});
+
+/* ===== Testimonials carousel ===== */
+let testiIndex = 0;
+const testiEls = [document.getElementById('testi-0'), document.getElementById('testi-1'), document.getElementById('testi-2')];
+const dots = Array.from(document.querySelectorAll('.dot-btn'));
+
+function showTesti(i){
+  testiEls.forEach((el, idx)=> el.style.display = idx===i ? 'block' : 'none');
+  dots.forEach((d, idx)=> d.classList.toggle('active', idx===i));
+  testiIndex = i;
+}
+dots.forEach(d => d.addEventListener('click', ()=> showTesti(Number(d.dataset.dot))));
+showTesti(0);
+/* auto rotate */
+setInterval(()=> { showTesti((testiIndex+1) % testiEls.length); }, 6000);
+
+/* ===== Accessibility: update nav active on scroll (simple) ===== */
+const sections = Array.from(document.querySelectorAll('header, section'));
+window.addEventListener('scroll', ()=>{
+  const pos = window.scrollY + (window.innerHeight/3);
+  sections.forEach(sec=>{
+    if(sec.offsetTop <= pos && sec.offsetTop + sec.offsetHeight > pos){
+      document.querySelectorAll('.nav a').forEach(a=> a.classList.remove('active'));
+      const id = sec.id ? sec.id : 'home';
+      const link = document.querySelector('.nav a[href="#' + id + '"]');
+      if(link) link.classList.add('active');
+    }
+  });
+});
+
+/* small helpers for demo */
+function contactSales(){ alert('Contact sales at sales@neuropulse.ai'); }
+
+/* Keyboard: Esc closes modal */
+document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeModal(); });
+
+/* small lazy-loading polyfill for demo: (images already have loading=lazy) */
+if('loading' in HTMLImageElement.prototype === false){
+  // fallback—very small script to load images with data-src if needed (not used here)
+}
+
+/* reveal on intersection for better performance */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting) en.target.classList.add('show');
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+</script>
+</body>
+</html>
